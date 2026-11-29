@@ -25,20 +25,34 @@ def SLOT(i):
     """Jede Szene steht an einem eigenen, weit entfernten Ort"""
     return Vector((i * 1500.0, 0, 0))
 
+ENGINE = ENV.get("ENGINE", "CYCLES").upper()      # CYCLES (realistisch, langsam) | EEVEE (Echtzeit, schnell)
+MBLUR = ENV.get("MBLUR", "1") == "1"                # Bewegungsunschärfe (macht schnelle Bewegungen weich)
+
 bpy.ops.wm.read_factory_settings(use_empty=True)
 sc = bpy.context.scene
-sc.render.engine = 'CYCLES'
-if GPU:
-    cp = bpy.context.preferences.addons['cycles'].preferences
-    cp.compute_device_type = 'OPTIX'; cp.get_devices()
-    for d in cp.devices: d.use = (d.type == 'OPTIX')
-    sc.cycles.device = 'GPU'; sc.cycles.denoiser = 'OPTIX'
+if ENGINE == "EEVEE":
+    sc.render.engine = 'BLENDER_EEVEE'
+    ee = sc.eevee
+    ee.taa_render_samples = SAMPLES
+    for attr, val in (("use_raytracing", True), ("use_shadows", True), ("shadow_ray_count", 2), ("shadow_step_count", 6),
+                      ("use_fast_gi", True), ("ray_tracing_method", 'SCREEN'), ("use_gtao", True)):
+        try: setattr(ee, attr, val)
+        except Exception: pass
 else:
-    sc.cycles.device = 'CPU'
-sc.cycles.samples = SAMPLES
-sc.cycles.use_denoising = True
-sc.cycles.max_bounces = 4
-sc.render.use_persistent_data = True
+    sc.render.engine = 'CYCLES'
+    if GPU:
+        cp = bpy.context.preferences.addons['cycles'].preferences
+        cp.compute_device_type = 'OPTIX'; cp.get_devices()
+        for d in cp.devices: d.use = (d.type == 'OPTIX')
+        sc.cycles.device = 'GPU'; sc.cycles.denoiser = 'OPTIX'
+    else:
+        sc.cycles.device = 'CPU'
+    sc.cycles.samples = SAMPLES
+    sc.cycles.use_denoising = True
+    sc.cycles.max_bounces = 4
+    sc.render.use_persistent_data = True
+sc.render.use_motion_blur = MBLUR
+sc.render.motion_blur_shutter = 0.5
 sc.render.resolution_x, sc.render.resolution_y = RX, RY
 sc.render.fps = FPS
 sc.frame_start, sc.frame_end = 1, LAST
@@ -147,7 +161,7 @@ def pop(o, f0, f1, s=1.0):
 
 def hide_after(o, f):
     """Objekt ab Frame f unsichtbar (z. B. wenn ein Ort von 2 Szenen genutzt wird)"""
-    s = tuple(o.scale); o.keyframe_insert("scale", frame=f); o.scale = (0.0001,) * 3; o.keyframe_insert("scale", frame=f + 1); o.scale = s
+    s = tuple(_val(o, "scale", f)); o.scale = s; o.keyframe_insert("scale", frame=f); o.scale = (0.0001,) * 3; o.keyframe_insert("scale", frame=f + 1); o.scale = s
 
 def move(o, keys, linear=False):
     """keys = [(frame, (x,y,z)), ...]"""
@@ -165,7 +179,7 @@ def wobble(o, strength=0.2, scale=25):
             nm = fc.modifiers.new('NOISE'); nm.scale = scale; nm.strength = strength; nm.phase = rng.uniform(0, 100)
 
 def spin(o, axis, deg, f0, f1):
-    r = list(o.rotation_euler); o.keyframe_insert("rotation_euler", frame=f0)
+    r = list(_val(o, "rotation_euler", f0)); o.rotation_euler = r; o.keyframe_insert("rotation_euler", frame=f0)
     r[axis] += math.radians(deg); o.rotation_euler = r; o.keyframe_insert("rotation_euler", frame=f1)
 
 def particles_burst(center, n, color, f0, life=30, dist=1.8, r=0.06, strength=6, name="burst"):
@@ -189,18 +203,294 @@ def all_fcurves(idblock):
                 for bag in strip.channelbags: out += list(bag.fcurves)
         return out
 
+# ---------------- Lebendige Bewegungen (Overshoot, Hüpfen, Schütteln) ----------------
+def _ipo(idb, path, interp, easing='AUTO', frames=None):
+    """Interpolation bestimmter Keyframes setzen (gilt für das Stück NACH dem Key)."""
+    for fc in all_fcurves(idb):
+        if fc.data_path != path: continue
+        for k in fc.keyframe_points:
+            if frames is None or round(k.co.x) in frames:
+                k.interpolation = interp; k.easing = easing
+
+def _val(o, path, frame=None):
+    """Wert einer (evtl. animierten) Eigenschaft zum Frame (None = Endwert der Animation).
+    Nötig, weil Blender animierte Werte bei jedem neuen Objekt auf Frame 1 zurücksetzt."""
+    cur = list(getattr(o, path))
+    for fc in all_fcurves(o):
+        if fc.data_path == path and len(fc.keyframe_points):
+            cur[fc.array_index] = fc.evaluate(frame) if frame is not None else fc.keyframe_points[-1].co.y
+    return Vector(cur)
+
+def _key(o, path, frame, value):
+    setattr(o, path, value); o.keyframe_insert(path, frame=frame)
+
+def pop_in(o, f0, dur=9, s=1.0):
+    """Auftauchen mit Überschwingen (wirkt federnd statt mechanisch)"""
+    _key(o, "scale", f0, (0.0001,) * 3); _key(o, "scale", f0 + dur, (s,) * 3)
+    _ipo(o, "scale", 'BACK', 'EASE_OUT', {f0})
+
+def pop_out(o, f0, dur=7):
+    """Verschwinden mit kurzem Ausholen"""
+    s = tuple(_val(o, "scale", f0)); _key(o, "scale", f0, s); _key(o, "scale", f0 + dur, (0.0001,) * 3); o.scale = s
+    _ipo(o, "scale", 'BACK', 'EASE_IN', {f0})
+
+def stagger(objs, f0, step=3, dur=9, s=1.0):
+    """Mehrere Objekte nacheinander auftauchen lassen"""
+    for j, o in enumerate(objs): pop_in(o, f0 + j * step, dur, s)
+
+def glide(o, f0, f1, to, style='BACK'):
+    """Weiche Bewegung nach 'to' mit leichtem Überschwingen am Ziel (style: BACK|ELASTIC|BOUNCE|SINE)"""
+    _key(o, "location", f0, tuple(_val(o, "location", f0))); _key(o, "location", f1, tuple(Vector(to)))
+    _ipo(o, "location", style, 'EASE_OUT', {f0})
+
+def squash_bounce(o, f0, height=1.5, bounces=3, period=16, squash=0.28, decay=0.55):
+    """Ball fällt aus 'height' und hüpft mit Quetschen beim Aufprall. o.location.z = Bodenhöhe des Mittelpunkts."""
+    base = _val(o, "location", f0); s0 = _val(o, "scale")
+    f = f0; h = height; ground, top = set(), set()
+    _key(o, "location", f, tuple(base + Vector((0, 0, h)))); top.add(f)
+    _key(o, "scale", f, tuple(s0))
+    for b in range(bounces + 1):
+        f += max(4, round(period * math.sqrt(h / height) / 2)); ground.add(f)
+        _key(o, "location", f, tuple(base));
+        _key(o, "scale", f - 2, (s0.x * (1 - squash / 3), s0.y * (1 - squash / 3), s0.z * (1 + squash / 2)))
+        sq = squash * h / height
+        _key(o, "scale", f, (s0.x * (1 + sq / 2), s0.y * (1 + sq / 2), s0.z * (1 - sq)))
+        _key(o, "scale", f + 3, tuple(s0))
+        if b == bounces: break
+        h *= decay
+        f += max(4, round(period * math.sqrt(h / height) / 2)); top.add(f)
+        _key(o, "location", f, tuple(base + Vector((0, 0, h))))
+    _ipo(o, "location", 'QUAD', 'EASE_IN', top); _ipo(o, "location", 'QUAD', 'EASE_OUT', ground)
+    return f
+
+def shake(o, f0, f1, amp=0.08, speed=2.0):
+    """Zittern/Rütteln nur zwischen f0 und f1 (z. B. Aufregung, Druck, Hitze)"""
+    o.keyframe_insert("location", frame=f0)
+    for fc in all_fcurves(o):
+        if fc.data_path == "location":
+            nm = fc.modifiers.new('NOISE'); nm.scale = speed; nm.strength = amp * 2; nm.phase = rng.uniform(0, 100)
+            nm.use_restricted_range = True; nm.frame_start = f0; nm.frame_end = f1
+            nm.blend_in = 2; nm.blend_out = 2
+
+def pulse(o, f0, times=2, period=12, amt=0.18):
+    """Kurzes Pochen (Aufmerksamkeit lenken)"""
+    s0 = _val(o, "scale")
+    for j in range(times):
+        a = f0 + j * period
+        _key(o, "scale", a, tuple(s0)); _key(o, "scale", a + period // 3, tuple(s0 * (1 + amt))); _key(o, "scale", a + period, tuple(s0))
+
+def orbit(o, center, r, a0, a1, f0, f1, plane="xz", steps=24, ease=True):
+    """Objekt auf Kreisbahn von Winkel a0 nach a1 (Grad), optional mit sanftem Anfahren/Bremsen"""
+    keys = []
+    for k in range(steps + 1):
+        t = k / steps; t = (1 - math.cos(math.pi * t)) / 2 if ease else t
+        a = math.radians(a0 + (a1 - a0) * t)
+        off = Vector((math.cos(a) * r, 0, math.sin(a) * r)) if plane == "xz" else Vector((math.cos(a) * r, math.sin(a) * r, 0))
+        keys.append((round(f0 + (f1 - f0) * k / steps), Vector(center) + off))
+    move(o, keys, linear=True)
+
+def turn(o, f0, f1, deg, axis=2, style='BACK'):
+    """Drehen mit Überschwingen"""
+    r = list(_val(o, "rotation_euler", f0)); o.rotation_euler = r; o.keyframe_insert("rotation_euler", frame=f0)
+    r[axis] += math.radians(deg); o.rotation_euler = r; o.keyframe_insert("rotation_euler", frame=f1)
+    _ipo(o, "rotation_euler", style, 'EASE_OUT', {f0})
+
+# ---------------- Effekte ----------------
+def confetti(center, f0, n=40, spread=2.2, up=2.0, fall=3.5, life=45, colors=None, size=0.07):
+    """Bunte Schnipsel fliegen hoch, drehen sich und fallen (Feiern, Pointe)"""
+    colors = colors or [C_YEL, C_RED, C_BLUE, C_GREEN, C_VIO, C_ORANGE]
+    mats = [mat(f"Conf{j}", c, rough=0.4, emit=c, estr=0.6) for j, c in enumerate(colors)]
+    c0 = Vector(center)
+    for j in range(n):
+        bpy.ops.mesh.primitive_plane_add(size=size * 2, location=c0); p = bpy.context.object
+        p.data.materials.append(mats[j % len(mats)]); p.scale = (0.0001,) * 3; p.keyframe_insert("scale", frame=1)
+        d = Vector((rng.uniform(-1, 1), rng.uniform(-0.4, 0.4), 0)) * spread
+        fs = f0 + rng.randint(0, 4); peak = fs + life // 3; end = fs + life
+        _key(p, "scale", fs - 1, (0.0001,) * 3); _key(p, "scale", fs, (1, 1, 1)); _key(p, "scale", end - 6, (1, 1, 1)); _key(p, "scale", end, (0.0001,) * 3)
+        _key(p, "location", fs, tuple(c0))
+        _key(p, "location", peak, tuple(c0 + d * 0.7 + Vector((0, 0, up * rng.uniform(0.6, 1.2)))))
+        _key(p, "location", end, tuple(c0 + d + Vector((0, 0, up - fall))))
+        _ipo(p, "location", 'QUAD', 'EASE_OUT', {fs}); _ipo(p, "location", 'QUAD', 'EASE_IN', {peak})
+        _key(p, "rotation_euler", fs, (rng.uniform(0, 6), rng.uniform(0, 6), 0))
+        _key(p, "rotation_euler", end, (rng.uniform(8, 20), rng.uniform(8, 20), rng.uniform(0, 6)))
+
+def puff(center, f0, n=7, color=(0.85, 0.85, 0.88), r=0.35, dist=0.6, life=18):
+    """Kleine Rauch-/Staubwolke (Aufprall, Plopp, Explosion im Kleinen)"""
+    m = mat("Puff", color, rough=0.9, emit=color, estr=0.3); c0 = Vector(center)
+    for j in range(n):
+        a = 2 * math.pi * j / n + rng.uniform(-0.3, 0.3)
+        d = Vector((math.cos(a), rng.uniform(-0.3, 0.3), math.sin(a) * 0.6 + 0.3))
+        b = sphere(c0, r * rng.uniform(0.6, 1.1), m, seg=16)
+        b.scale = (0.0001,) * 3; b.keyframe_insert("scale", frame=1)
+        _key(b, "scale", f0, (0.0001,) * 3); _key(b, "scale", f0 + life // 3, (1, 1, 1)); _key(b, "scale", f0 + life, (0.0001,) * 3)
+        _key(b, "location", f0, tuple(c0)); _key(b, "location", f0 + life, tuple(c0 + d * dist))
+        _ipo(b, "location", 'EXPO', 'EASE_OUT', {f0})
+
+# ---------------- Figur mit Gelenken ----------------
+class Figure:
+    """Figur mit Gelenken (Arme, Beine, Kopf). Alle Zeiten in absoluten Frames.
+    f = figure(SLOT(1), M_PERSON); f.wave(F(1,0.5)); f.jump(F(1,2)); f.point(F(1,3), F(1,5)); f.walk(F(1,0), F(1,2), ziel)"""
+    def __init__(self, loc, m, scale=1.0, eyes=True, face=0.0):
+        self.loc = Vector(loc)
+        def attach(child, parent):
+            bpy.context.view_layer.update()
+            child.parent = parent; child.matrix_parent_inverse = parent.matrix_world.inverted()
+        def empty(p, parent):
+            bpy.ops.object.empty_add(location=self.loc + Vector(p)); e = bpy.context.object
+            e.empty_display_size = 0.05
+            if parent is not None: attach(e, parent)
+            return e
+        def limb(pv, p0, p1, r):
+            o, _ = bar(self.loc + Vector(p0), self.loc + Vector(p1), r, m, verts=16); attach(o, pv); return o
+        self.root = empty((0, 0, 0), None); self.root.name = "FigRoot"
+        self.body = empty((0, 0, 0.85), self.root); limb(self.body, (0, 0, 0.8), (0, 0, 1.45), 0.15)
+        self.legL = empty((-0.11, 0, 0.85), self.root); limb(self.legL, (-0.11, 0, 0.85), (-0.12, 0, 0.02), 0.07)
+        self.legR = empty((0.11, 0, 0.85), self.root); limb(self.legR, (0.11, 0, 0.85), (0.12, 0, 0.02), 0.07)
+        self.armL = empty((-0.19, 0, 1.4), self.body); limb(self.armL, (-0.19, 0, 1.4), (-0.3, 0, 0.82), 0.055)
+        self.armR = empty((0.19, 0, 1.4), self.body); limb(self.armR, (0.19, 0, 1.4), (0.3, 0, 0.82), 0.055)
+        self.head = empty((0, 0, 1.5), self.body)
+        attach(sphere(self.loc + Vector((0, 0, 1.68)), 0.17, m, seg=32), self.head)
+        if eyes:
+            me = mat("Eye", (0.02, 0.02, 0.03), rough=0.2)
+            for ex in (-0.06, 0.06):
+                attach(sphere(self.loc + Vector((ex, -0.155, 1.71)), 0.028, me, seg=12), self.head)
+        self.root.scale = (scale,) * 3; self.root.rotation_euler.z = math.radians(face)
+        for p in (self.root, self.armL, self.armR, self.legL, self.legR, self.head, self.body):
+            p.keyframe_insert("rotation_euler", frame=1)
+        self.root.keyframe_insert("location", frame=1); self.root.keyframe_insert("scale", frame=1)
+        # leichtes Atmen/Kopfbewegen, damit die Figur nie ganz starr ist
+        for fc in all_fcurves(self.head):
+            if fc.data_path == "rotation_euler":
+                nm = fc.modifiers.new('NOISE'); nm.scale = 40; nm.strength = 0.08; nm.phase = rng.uniform(0, 100)
+        self.headpos = self.loc + Vector((0, 0, 1.68 * scale))
+
+    def _r(self, p, f, deg, style=None, easing='EASE_OUT'):
+        p.rotation_euler = [math.radians(d) for d in deg]; p.keyframe_insert("rotation_euler", frame=f)
+        if style: _ipo(p, "rotation_euler", style, easing, {f})
+
+    def _arm(self, side, f, deg, style=None):
+        a = self.armR if side == "R" else self.armL; sgn = -1 if side == "R" else 1
+        self._r(a, f, (deg[0], sgn * deg[1], 0), style)
+
+    def wave(self, f0, times=3, side="R"):
+        """winken"""
+        self._arm(side, f0, (0, 0)); self._arm(side, f0 + 6, (0, 150), 'BACK')
+        f = f0 + 6
+        for j in range(times):
+            self._arm(side, f + 5, (0, 125)); self._arm(side, f + 10, (0, 155)); f += 10
+        self._arm(side, f + 8, (0, 0))
+        return f + 8
+
+    def point(self, f0, f1, side="R", up=0):
+        """zur Seite zeigen (up = Grad nach oben), halten bis f1"""
+        self._arm(side, f0, (0, 0)); self._arm(side, f0 + 7, (0, 90 + up), 'BACK'); self._arm(side, f1, (0, 90 + up)); self._arm(side, f1 + 8, (0, 0))
+
+    def cheer(self, f0, dur=24):
+        """beide Arme hoch + Hüpfer (Jubel, Pointe)"""
+        for s in "LR":
+            self._arm(s, f0, (0, 0)); self._arm(s, f0 + 6, (0, 160), 'BACK'); self._arm(s, f0 + dur, (0, 160)); self._arm(s, f0 + dur + 8, (0, 0))
+        self.jump(f0 + 2, 0.35); self.jump(f0 + 16, 0.25)
+
+    def shrug(self, f0, dur=20):
+        """Schulterzucken / 'Hä?'"""
+        for s in "LR":
+            self._arm(s, f0, (0, 0)); self._arm(s, f0 + 6, (-35, 40), 'BACK'); self._arm(s, f0 + dur, (-35, 40)); self._arm(s, f0 + dur + 7, (0, 0))
+        self._r(self.head, f0, (0, 0, 0)); self._r(self.head, f0 + 6, (0, 14, 0), 'BACK'); self._r(self.head, f0 + dur, (0, 14, 0)); self._r(self.head, f0 + dur + 7, (0, 0, 0))
+
+    def surprised(self, f0):
+        """Zurückzucken (Überraschung)"""
+        self._r(self.body, f0, (0, 0, 0)); self._r(self.body, f0 + 4, (14, 0, 0), 'BACK'); self._r(self.body, f0 + 16, (0, 0, 0))
+        for s in "LR":
+            self._arm(s, f0, (0, 0)); self._arm(s, f0 + 4, (0, 55), 'BACK'); self._arm(s, f0 + 18, (0, 0))
+
+    def look(self, f0, deg, dur=8):
+        """Kopf drehen (deg > 0 = schaut nach rechts aus Kamerasicht)"""
+        r = [math.degrees(v) for v in _val(self.head, "rotation_euler", f0)]
+        self._r(self.head, f0, r); self._r(self.head, f0 + dur, (r[0], r[1], deg), 'BACK')
+
+    def look_up(self, f0, deg=25, dur=10):
+        r = [math.degrees(v) for v in _val(self.head, "rotation_euler", f0)]
+        self._r(self.head, f0, r); self._r(self.head, f0 + dur, (-deg, r[1], r[2]), 'SINE', 'EASE_IN_OUT')
+
+    def nod(self, f0, times=2):
+        for j in range(times):
+            self._r(self.head, f0 + j * 10, (0, 0, 0)); self._r(self.head, f0 + j * 10 + 5, (18, 0, 0))
+        self._r(self.head, f0 + times * 10, (0, 0, 0))
+
+    def jump(self, f0, h=0.5, dur=14):
+        """Hüpfer mit Ausholen und Landen"""
+        p = _val(self.root, "location", f0); s = _val(self.root, "scale", 1)
+        _key(self.root, "scale", f0 - 4, tuple(s)); _key(self.root, "scale", f0, (s.x * 1.06, s.y * 1.06, s.z * 0.9))
+        _key(self.root, "scale", f0 + 3, (s.x * 0.95, s.y * 0.95, s.z * 1.08)); _key(self.root, "scale", f0 + dur, (s.x * 1.05, s.y * 1.05, s.z * 0.92))
+        _key(self.root, "scale", f0 + dur + 4, tuple(s))
+        _key(self.root, "location", f0, tuple(p)); _key(self.root, "location", f0 + dur // 2, tuple(p + Vector((0, 0, h * s.z))))
+        _key(self.root, "location", f0 + dur, tuple(p))
+        _ipo(self.root, "location", 'QUAD', 'EASE_OUT', {f0}); _ipo(self.root, "location", 'QUAD', 'EASE_IN', {f0 + dur // 2})
+
+    def walk(self, f0, f1, to, step=8, face=None):
+        """von der aktuellen Position nach 'to' gehen (Beine/Arme schwingen, leichtes Wippen)"""
+        p0 = _val(self.root, "location", f0); p1 = Vector(to)
+        if face is not None: self._r(self.root, f0, (0, 0, face))
+        _key(self.root, "location", f0, tuple(p0))
+        n = max(1, (f1 - f0) // step)
+        for j in range(1, n + 1):
+            f = f0 + j * (f1 - f0) // n; t = j / n
+            bob = 0.04 if j < n else 0
+            self.root.location = p0.lerp(p1, t) + Vector((0, 0, bob)); self.root.keyframe_insert("location", frame=f)
+            sw = 28 if j % 2 else -28
+            if j == n: sw = 0
+            self._r(self.legL, f, (sw, 0, 0)); self._r(self.legR, f, (-sw, 0, 0))
+            self._r(self.armL, f, (-sw * 0.8, 0, 0)); self._r(self.armR, f, (sw * 0.8, 0, 0))
+        for p in (self.legL, self.legR, self.armL, self.armR): self._r(p, f0, (0, 0, 0))
+
+    def hide_after(self, f):
+        hide_after(self.root, f)
+
+def figure(loc, m, **kw):
+    return Figure(loc, m, **kw)
+
 # ---------------- Kamera & Licht ----------------
-def camera(scene_id, loc, target, lens=35, loc_end=None):
-    """Kamera für eine Szene; optional sanfte Fahrt bis loc_end. Bindet sie an die Szene."""
+def camera(scene_id, loc, target, lens=35, loc_end=None, whip=False, ease=True):
+    """Kamera für eine Szene; optional Fahrt bis loc_end (weich an- und abbremsend).
+    whip=True: schneller Wischschwenk am Szenenanfang und -ende (mit Bewegungsunschärfe = flotter Übergang).
+    Bindet die Kamera an die Szene."""
     bpy.ops.object.camera_add(location=loc); c = bpy.context.object; c.name = f"Cam{scene_id}"
     c.data.lens = lens
     bpy.ops.object.empty_add(location=target); t = bpy.context.object
     k = c.constraints.new('TRACK_TO'); k.target = t; k.track_axis = 'TRACK_NEGATIVE_Z'; k.up_axis = 'UP_Y'
+    a, b = RANGES[scene_id]
     if loc_end is not None:
-        c.keyframe_insert("location", frame=RANGES[scene_id][0])
-        c.location = loc_end; c.keyframe_insert("location", frame=RANGES[scene_id][1])
-    mk = sc.timeline_markers.new(f"S{scene_id}", frame=RANGES[scene_id][0]); mk.camera = c
+        c.keyframe_insert("location", frame=a)
+        c.location = loc_end; c.keyframe_insert("location", frame=b)
+        if not ease: _ipo(c, "location", 'LINEAR')
+    if whip:
+        side = (Vector(target) - Vector(loc)).cross(Vector((0, 0, 1))).normalized() * (Vector(target) - Vector(loc)).length * 0.7
+        T = Vector(target)
+        _key(t, "location", a, tuple(T + side)); _key(t, "location", a + 6, tuple(T))
+        _key(t, "location", b - 5, tuple(T)); _key(t, "location", b, tuple(T - side))
+        _ipo(t, "location", 'EXPO', 'EASE_OUT', {a}); _ipo(t, "location", 'EXPO', 'EASE_IN', {b - 5})
+    mk = sc.timeline_markers.new(f"S{scene_id}", frame=a); mk.camera = c
     return c, t
+
+def camera_orbit(scene_id, center, radius, height, a0, a1, lens=35, target_z=0.0, steps=24):
+    """Kamera kreist um 'center' (Grad a0 -> a1; 270 = von vorne/-y). Zeigt Dinge räumlich."""
+    a, b = RANGES[scene_id]; C = Vector(center)
+    pos = lambda ang: C + Vector((math.cos(math.radians(ang)) * radius, math.sin(math.radians(ang)) * radius, height))
+    c, t = camera(scene_id, pos(a0), C + Vector((0, 0, target_z)), lens=lens)
+    for j in range(steps + 1):
+        u = j / steps; u = (1 - math.cos(math.pi * u)) / 2
+        _key(c, "location", round(a + (b - a) * j / steps), tuple(pos(a0 + (a1 - a0) * u)))
+    _ipo(c, "location", 'LINEAR')
+    return c, t
+
+def punch_in(cam, f0, lens_to, dur=6):
+    """schneller Zoom (Betonung)"""
+    cam.data.keyframe_insert("lens", frame=f0); cam.data.lens = lens_to; cam.data.keyframe_insert("lens", frame=f0 + dur)
+    _ipo(cam.data, "lens", 'EXPO', 'EASE_OUT', {f0})
+
+def cam_shake(cam, f0, f1, amp=0.05):
+    """Kamerawackeln (Aufprall, Knall)"""
+    shake(cam, f0, f1, amp=amp, speed=1.5)
 
 def area(loc, energy, size=6, color=(1, 1, 1), target=None):
     bpy.ops.object.light_add(type='AREA', location=loc)
