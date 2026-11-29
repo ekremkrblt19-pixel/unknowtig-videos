@@ -8,10 +8,12 @@ JOBS = os.path.join(BASE, "jobs")
 AUTO = os.path.join(BASE, "automation")
 REPO_RAW = "https://raw.githubusercontent.com/ekremkrblt19-pixel/unknowtig-videos/"
 
-def start(slug, sha, ranges, rx=720, ry=1280, samples=16, engine="CYCLES", mblur=True):
+def start(slug, sha, ranges, rx=720, ry=1280, samples=None, engine="EEVEE", mblur=True, tag=None):
     """Lädt lib3d.py + arbeit/<slug>/szenen3d.py (Commit sha) und rendert jede Szene als eigenes MP4 im Hintergrund.
-    engine: "CYCLES" (Standard) oder "EEVEE" (deutlich schneller). Bei EEVEE landet der Job in <slug>-eevee."""
-    jd = os.path.join(JOBS, slug + ("-eevee" if engine.upper() == "EEVEE" else "")); os.makedirs(jd, exist_ok=True)
+    engine: "EEVEE" (Standard, ca. 2,5-3x schneller) oder "CYCLES". samples: Standard 32 (EEVEE) bzw. 16 (Cycles).
+    tag: optionaler Zusatz am Job-Ordner (z. B. für Testläufe), sonst jobs/<slug>."""
+    samples = samples or (32 if engine.upper() == "EEVEE" else 16)
+    jd = os.path.join(JOBS, slug + (f"-{tag}" if tag else "")); os.makedirs(jd, exist_ok=True)
     for rel, name in (("tools/lib3d.py", "lib3d.py"), (f"arbeit/{slug}/szenen3d.py", "szenen3d.py")):
         data = urllib.request.urlopen(REPO_RAW + sha + "/" + rel, timeout=60).read()
         open(os.path.join(jd, name), "wb").write(data)

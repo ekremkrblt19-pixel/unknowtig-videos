@@ -43,6 +43,26 @@ exec(open(os.environ.get("LIB3D", "tools/lib3d.py"), encoding="utf-8").read())
 # ... je Szene i: Objekte an SLOT(i), camera(i, ...), Animation mit F(i, sekunde)
 run()
 ```
+**Mehr Bewegung (Pflicht):** Videos sollen lebendig wirken, nicht wie Standbilder mit Kamerafahrt.
+- In jeder Szene mindestens **zwei** bewegte Dinge, und spätestens alle **2 Sekunden** passiert etwas Neues (etwas taucht auf, hüpft, reagiert, die Kamera ändert die Richtung).
+- Die Kamera bewegt sich in **jeder** Szene (`loc_end`, `camera_orbit`, `punch_in` bei der Kernaussage).
+- Szenenwechsel ab Szene 2 mit Wischschwenk: `camera(i, ..., whip=True)` (nicht in Szene 1, sonst beginnt das Video verwischt).
+- Kommt eine Figur vor, dann `figure(...)` statt `person(...)` und sie **reagiert** auf die Aussage: `wave`, `point`, `look`, `look_up`, `shrug`, `surprised`, `nod`, `jump`, `cheer`, `walk`.
+- Bewegungen federnd statt mechanisch: `pop_in`/`pop_out`/`stagger` statt `pop`, `glide` statt `move` für einzelne Wege, `squash_bounce` für alles, was fällt oder hüpft.
+- Effekte für Pointen: `puff` (Plopp/Aufprall), `confetti` (letzte Szene/Jubel), `particles_burst` (Funken/Licht), `shake`/`cam_shake` (Hitze, Knall, Aufregung), `pulse` (Aufmerksamkeit).
+- Beispiel mit allen Bausteinen: `arbeit/test-animation/szenen3d.py`.
+
+Neue Bausteine in `tools/lib3d.py` (alle Zeiten in Frames, `F(i, sek)` benutzen):
+| Baustein | Wirkung |
+|---|---|
+| `pop_in(o, f0, dur=9, s=1)` / `pop_out(o, f0, dur=7)` / `stagger(objs, f0, step=3)` | Auftauchen/Verschwinden mit Überschwingen, mehrere nacheinander |
+| `glide(o, f0, f1, ziel, style='BACK')` | weicher Weg mit Überschwingen am Ziel |
+| `squash_bounce(o, f0, height, bounces=3)` | fällt und hüpft, quetscht sich beim Aufprall (o.location = Ruheposition) |
+| `shake(o, f0, f1, amp)` / `cam_shake(cam, f0, f1)` / `pulse(o, f0)` / `turn(o, f0, f1, grad)` / `orbit(o, mitte, r, a0, a1, f0, f1)` | Zittern, Kamerawackeln, Pochen, Drehen, Kreisbahn |
+| `figure(loc, mat)` → `.wave .point .cheer .shrug .surprised .look .look_up .nod .jump .walk .hide_after` | Figur mit Gelenken und Augen |
+| `camera(i, loc, ziel, whip=True)` / `camera_orbit(i, mitte, radius, höhe, a0, a1)` / `punch_in(cam, f0, lens)` | Wischschwenk, Kamera kreist, schneller Zoom |
+| `confetti(pos, f0)` / `puff(pos, f0)` | Konfetti, Rauch-/Plopp-Wölkchen |
+
 Regeln (aus Erfahrung):
 - Jede Szene braucht eine Kamera (`camera(i, ...)`), sonst bleibt das Bild der vorigen Szene stehen.
 - Sichtbarer Bereich bei Abstand 10 und lens 35: ca. 5,8 breit × 10 hoch. Inhalt in der Mitte (z ≈ −1,8 … +2,6) halten, nichts Wichtiges ganz oben/unten (dort liegen Überschrift und Untertitel).
@@ -53,7 +73,7 @@ Regeln (aus Erfahrung):
 - Orte, die zwei Szenen teilen: Objekte der ersten Szene mit `hide_after(obj, RANGES[i][1])` ausblenden.
 - Keine Marken, Logos, bekannten Figuren oder realen Personen modellieren.
 
-Vorschau lokal (CPU, ca. 1 Min):
+Vorschau lokal (CPU mit Cycles – sieht fast gleich aus wie EEVEE auf dem PC, ca. 1 Min):
 `LIB3D=tools/lib3d.py GPU=0 RX=180 RY=320 SAMPLES=8 MODE=test OUT=/tmp/prev TF="<Mitte und Ende jeder Szene>" python3 arbeit/<slug>/szenen3d.py`
 Bilder als Kontaktbogen ansehen, Probleme beheben, bis jede Szene klar lesbar ist.
 
@@ -61,7 +81,8 @@ Bilder als Kontaktbogen ansehen, Probleme beheben, bis jede Szene klar lesbar is
 1. `arbeit/<slug>/` committen und pushen (plan.json, timing.json, szenen3d.py – **keine** Audio-/Schlüsseldateien). SHA merken.
 2. Blender-MCP: `exec(... pc_render.py ...); result = start("<slug>", "<sha>", RANGES_LISTE)`
    RANGES_LISTE = `[[start_frame, end_frame], ...]` je Szene (ohne Outro), wie in lib3d: `round(start*30)+1` bis `round((start+dur)*30)`.
-3. Alle 3–5 Minuten `result = status()` (lokal mit `sleep` warten). Dauer ca. 1–1,7 s pro Bild.
+   Standard ist EEVEE (ca. 0,3–0,7 s pro Bild, 2,5–3× schneller als Cycles, Bild fast gleich). Nur falls EEVEE einen Fehler wirft oder etwas falsch aussieht: mit `engine="CYCLES"` neu starten.
+3. Alle 2–3 Minuten `result = status()` (lokal mit `sleep` warten). Dauer ca. 0,3–0,7 s pro Bild (Cycles: 1–1,8 s).
    Fehler → `log_tail` lesen, Skript korrigieren, neu pushen, neu starten (höchstens 2 Versuche).
 4. Fertige Dateien holen: `mcp__remote-devices__device_stage_files` mit `C:\Users\ekrem\Documents\Videos3D\jobs\<slug>\sNN_*.mp4`,
    dann sortiert per ffmpeg-concat zu `render.mp4` verbinden.
