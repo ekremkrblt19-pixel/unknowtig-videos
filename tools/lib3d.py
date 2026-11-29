@@ -592,6 +592,8 @@ def earth(origin, r=1.5):
     l.new(pw.outputs[0], ms.inputs[0]); l.new(tr.outputs[0], ms.inputs[1]); l.new(em.outputs[0], ms.inputs[2])
     l.new(ms.outputs[0], o.inputs[0]); atm.data.materials.append(m)
     atm.visible_diffuse = False; atm.visible_glossy = False; atm.visible_shadow = False
+    try: m.surface_render_method = "BLENDED"; m.use_transparency_overlap = False
+    except Exception: pass
     return e
 
 # ---------------- Ausgabe ----------------
