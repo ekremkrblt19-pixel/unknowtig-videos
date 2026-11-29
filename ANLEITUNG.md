@@ -78,6 +78,7 @@ Bilder als Kontaktbogen ansehen, Probleme beheben, bis jede Szene klar lesbar is
    - Instagram `6b0b6eb38541f09ecbdc59b3`: `metadata.instagram = {type: "reel", shouldShareToFeed: true, isAiGenerated: true}`
    - Text = caption aus plan.json. Asset = `{video: {url: <raw-Link>}}`.
    - Ist es schon nach 17:30: auf morgen 18:00 planen.
+   - Vorher mit `list_posts` prüfen, ob für diesen Tag schon ein Post eingeplant ist. Wenn ja: den nächsten freien Tag um 18:00 nehmen (nie zwei Videos am selben Tag).
 
 ## 9. Abschluss
 - `themen.md`: Thema auf `- [x]` setzen, Datum dahinter. `log.md`: eine Zeile (Datum, Thema, Status, Render-Dauer, Probleme).
