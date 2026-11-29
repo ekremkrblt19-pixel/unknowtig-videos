@@ -1,0 +1,7 @@
+*.wav
+*.mp3
+*.key
+arbeit/*/render*.mp4
+arbeit/*/s*.mp4
+arbeit/*/cs_*.png
+__pycache__/
