@@ -3,7 +3,7 @@
 Wird von oben nach unten abgearbeitet. Eigene Themen einfach als neue Zeile `- [ ] Frage?` einfügen, Reihenfolge nach Wunsch ändern.
 
 - [x] Warum ist der Himmel blau – und nicht lila? (2026-11-29, manuell gepostet)
-- [ ] Warum sieht man den Mond manchmal auch tagsüber?
+- [x] Warum sieht man den Mond manchmal auch tagsüber? (2026-11-29, eingeplant für 30.11. 18:00)
 - [ ] Warum knallt Popcorn?
 - [ ] Warum ist ein Regenbogen rund?
 - [ ] Warum hört man den Donner erst nach dem Blitz?
