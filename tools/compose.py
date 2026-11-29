@@ -72,6 +72,27 @@ def draw_subs(frame, words, t):
         d.text((x, cy), words[i]["w"], font=f, fill=col, anchor="lm", stroke_width=4, stroke_fill=DARK)
         x += wd + sp
 
+def draw_hook(img, d, hook, lt, dur):
+    """Hook ab dem ersten Bild: große Frage/Behauptung, sofort sichtbar (kein Einblenden), kurzer Zoom-Punch."""
+    lines = hook["lines"]; hi = hook.get("highlight", len(lines) - 1)
+    punch = 1.0 + 0.12 * (1 - ease(lt / 0.25))
+    out = 1 - ease((lt - (dur - 0.35)) / 0.3)
+    size0 = hook.get("size", 104)
+    y = hook.get("y", 760)
+    for k, ln in enumerate(lines):
+        size = size0 * punch
+        while F(size).getlength(ln) > 980 and size > 50: size -= 4
+        col = YEL if k == hi else WHITE
+        if hook.get("box", True) and k == hi:
+            tw = F(size).getlength(ln)
+            box = Image.new("RGBA", (int(tw + 50), int(size * 1.25)), (0, 0, 0, 0))
+            ImageDraw.Draw(box).rounded_rectangle((0, 0, box.width - 1, box.height - 1), 22, fill=(5, 10, 25, int(190 * out)))
+            img.alpha_composite(box, (int(W / 2 - box.width / 2), int(y - box.height / 2)))
+            d = ImageDraw.Draw(img)
+        label(d, W / 2, y, ln, size, col, out, stroke=7)
+        y += size * 1.18
+    return d
+
 def compose(args):
     i, raw = args
     t = i / FPS
@@ -88,12 +109,14 @@ def compose(args):
         d.text((W / 2, 960 + 30 * (1 - s2)), "gut zu wissen.", font=F(110), fill=A(YEL, s2), anchor="mm")
         d.rounded_rectangle((W / 2 - 140 * s3, 1060, W / 2 + 140 * s3, 1070), 5, fill=A(BLUE, s3))
         return img.convert("RGB").tobytes()
-    if sc["id"] != 1 and lt < 0.25:
-        img = Image.blend(Image.new("RGBA", (W, H), (0, 0, 0, 255)), img, ease(lt / 0.25))
     s = SCN[sc["id"]]; d = ImageDraw.Draw(img)
-    hv = ease(lt / 0.35)
-    label(d, W / 2, 335 + 20 * (1 - hv), s.get("head", ""), 58, YEL, hv, stroke=4)
-    if s.get("head"):
+    hook = plan.get("hook")
+    if hook and sc["id"] == 1:
+        draw_hook(img, d, hook, lt, sc["dur"])
+    hv = 1.0 if (hook and sc["id"] == 1) else ease(lt / 0.2)
+    head = "" if (hook and sc["id"] == 1) else s.get("head", "")
+    label(d, W / 2, 335 + 12 * (1 - hv), head, 58, YEL, hv, stroke=4)
+    if head:
         d.rounded_rectangle((W / 2 - 60 * hv, 382, W / 2 + 60 * hv, 389), 3, fill=A(YEL, hv))
     for lb in s.get("labels", []):
         a = ease((lt - lb.get("from", 0.3)) / 0.4)
@@ -101,7 +124,8 @@ def compose(args):
             a *= 1 - ease((lt - lb["to"]) / 0.4)
         label(d, lb["x"], lb["y"], lb["text"], lb.get("size", 52), COLORS.get(lb.get("color", "white"), WHITE), a,
               anchor=lb.get("anchor", "mm"), stroke=lb.get("stroke", 5))
-    draw_subs(img, sc["words"], t)
+    if not (hook and sc["id"] == 1):
+        draw_subs(img, sc["words"], t)
     return img.convert("RGB").tobytes()
 
 def frames():

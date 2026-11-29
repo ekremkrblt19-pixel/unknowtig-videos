@@ -7,11 +7,12 @@ import numpy as np
 plan = json.load(open(sys.argv[1])); outdir = sys.argv[2]
 KEY = os.environ["ELEVEN_KEY"].strip()
 VOICE = plan.get("voice", "JBFqnCBsd6RMkjVDRZzb")
-PAUSE, SR, OUTRO = 0.35, 44100, 2.6
+PAUSE, SR, OUTRO = float(plan.get("pause", 0.12)), 44100, 2.6
+SPEED = float(plan.get("speed", 1.1))
 
 def tts(text, out_mp3):
     body = json.dumps({"text": text, "model_id": "eleven_multilingual_v2",
-                       "voice_settings": {"stability": 0.5, "similarity_boost": 0.75, "style": 0.15}}).encode()
+                       "voice_settings": {"stability": 0.45, "similarity_boost": 0.75, "style": 0.3, "speed": SPEED}}).encode()
     req = urllib.request.Request(f"https://api.elevenlabs.io/v1/text-to-speech/{VOICE}/with-timestamps?output_format=mp3_44100_128",
                                  data=body, headers={"xi-api-key": KEY, "Content-Type": "application/json"})
     d = json.load(urllib.request.urlopen(req, timeout=120))

@@ -22,13 +22,40 @@ Nie ein kaputtes oder ungeprüftes Video posten. Im Zweifel nicht posten und das
 - Keine Gesundheits-/Medizinratschläge, keine Politik, keine realen Personen. Bei umstrittenen Antworten das so sagen („Forscher streiten noch“).
 - Quellen-URLs in `plan.json` → `quellen` eintragen.
 
-## 3. Skript + Plan
-Datei `arbeit/<slug>/plan.json` nach dem Muster `beispiele/himmel/plan.json`:
-- 6–8 Szenen, zusammen 100–140 Wörter. Szene 1 = Hook in Frageform, letzte Szene = Pointe oder Aufforderung („Achte mal drauf!“, „Probier's aus!“).
-- Pro Szene genau eine Aussage; `head` = 1–3 Wörter in GROSSBUCHSTABEN.
-- Text ohne einzelne Sonderzeichen-Wörter (kein freistehendes „&“, „=“, „%“; Zahlen ausschreiben, wenn sie gesprochen komisch klingen).
-- `labels`: kurze Beschriftungen (1–4 Wörter) mit Position in Bildkoordinaten 1080×1920. Erlaubte Zone: y 440–1310 (oben Überschrift, unten Untertitel). `from`/`to` in Szenen-Sekunden.
-- `caption`: Beschreibung für die Posts (2–4 Sätze, Emojis sparsam, Schluss „Unnötig gut zu wissen.“, 5–7 Hashtags inkl. #unnötiggutzuwissen).
+## 3. Skript + Plan (auf Zuschauzeit optimiert)
+Ziel: Die Leute sollen bis zum Ende schauen. Fast alle entscheiden in den **ersten 1–2 Sekunden**, ob sie wegwischen.
+Datei `arbeit/<slug>/plan.json` nach dem Muster `beispiele/himmel/plan.json`, `voice`, `speed`, `pause` aus `config.json` übernehmen.
+
+**Länge und Takt**
+- **25–35 Sekunden** gesprochen, also **60–85 Wörter** in **7–9 kurzen Szenen** (je 2–4 s). Lieber ein Detail weglassen als langweilen.
+- Kurze Sätze, max. 12 Wörter. Keine Einleitungen („Heute erkläre ich…“), keine Füllwörter.
+
+**Szene 1 = Hook (0–2 s)** – mit `"hook": {"lines": ["Zeile 1", "ZEILE 2"], "highlight": 1}` (max. 2 Zeilen, je ≤ 22 Zeichen). Der Hook steht ab dem ersten Bild groß im Bild, der Sprechtext von Szene 1 ist derselbe Satz (oder fast derselbe).
+Bewährte Muster (eines wählen, immer **ehrlich** – das Video muss das Versprechen einlösen):
+- Widerspruch zum Alltagswissen: „Der Mond gehört gar nicht in die Nacht.“
+- Direkte Du-Frage mit Lücke: „Warum ist der Himmel NICHT lila?“
+- Überraschende Zahl: „Dein Körper leuchtet. Wirklich.“
+- „Du machst das jeden Tag falsch“ – nur wenn wahr.
+Verboten: falsche Versprechen, erfundene Fakten, Angstmache, „Ende ist krass“ ohne echtes krasses Ende.
+
+**Spannungsbogen**
+1. Hook (Neugier-Lücke öffnen).
+2. Szene 2: Lücke offen halten, z. B. „Die Antwort ist nicht, was du denkst.“ oder eine falsche naheliegende Erklärung entkräften.
+3. Erklärung in 3–4 schnellen Schritten, jede Szene ein neues Bild.
+4. **Twist/Wow-Fakt** kurz vor Schluss (das Beste kommt spät, damit sie bleiben).
+5. Letzter Satz führt **zurück zum Anfang** (Loop), damit Wiederholungen entstehen, z. B. „…und genau deshalb ist der Himmel nicht lila.“
+6. Keine Verabschiedung – das Outro „Unnötig gut zu wissen.“ kommt automatisch.
+
+**Bild & Text**
+- `head` = 1–3 Wörter GROSS, die das Neue der Szene benennen (nicht „DIE FRAGE“).
+- `labels`: kurze Schlagworte (1–4 Wörter) zum Mitlesen ohne Ton. Erlaubte Zone: y 440–1310. `from`/`to` in Szenen-Sekunden.
+- Text ohne einzelne Sonderzeichen-Wörter (kein freistehendes „&“, „=“, „%“).
+
+**`caption`** (Beschreibung):
+- Erste Zeile = Hook-Frage (wird in der Vorschau angezeigt).
+- 1–2 Sätze, die neugierig machen, aber die Antwort **nicht** verraten.
+- Kommentar-Aufforderung mit niedriger Hürde: „Wusstest du das? 🤯 oder 🙄“ oder „Welche Frage soll ich als Nächstes klären?“
+- „Unnötig gut zu wissen.“ und 4–6 Hashtags (2 breite wie #wissen #fakten, 2–3 thematische, #unnötiggutzuwissen).
 
 ## 4. Stimme
 `ELEVEN_KEY=... python3 tools/tts.py arbeit/<slug>/plan.json arbeit/<slug>/` → `stimme.wav`, `timing.json`, gibt `DURS` aus.
@@ -48,7 +75,9 @@ Regeln (aus Erfahrung):
 - Sichtbarer Bereich bei Abstand 10 und lens 35: ca. 5,8 breit × 10 hoch. Inhalt in der Mitte (z ≈ −1,8 … +2,6) halten, nichts Wichtiges ganz oben/unten (dort liegen Überschrift und Untertitel).
 - Leuchtfarben mit Stärke 1–3 (`emis`), sonst werden sie weiß. Für Gegenstände `mat(...)` mit kleiner `estr`.
 - Etwas muss sich in jeder Szene bewegen (Kamerafahrt `loc_end`, `grow`, `pop`, `move`, `wobble`, `spin`, `particles_burst`).
-- Szenenanfang nicht schwarz: Hauptobjekt spätestens nach 0,3 s sichtbar.
+- **Szene 1 ist das Vorschaubild:** ab Frame 1 hell, kontrastreich, nah dran und schon in Bewegung (schnelle Kamerafahrt auf das Objekt zu). Kein dunkles, leeres Bild, nichts, das erst einblendet.
+- Jede Szene zeigt etwas **Neues** (anderer Ort/Winkel/Objekt) – visueller Wechsel alle 2–4 s hält die Aufmerksamkeit.
+- Szenenanfang nicht schwarz: Hauptobjekt spätestens nach 0,2 s sichtbar.
 - Draußen-Szenen: `use_sky([ids], elevations=[...])` + `ground()` + `person()`; Sonne steht bei +x. Für Weltall: `earth()`.
 - Orte, die zwei Szenen teilen: Objekte der ersten Szene mit `hide_after(obj, RANGES[i][1])` ausblenden.
 - Keine Marken, Logos, bekannten Figuren oder realen Personen modellieren.

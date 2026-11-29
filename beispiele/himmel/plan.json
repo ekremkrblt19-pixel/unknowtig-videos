@@ -5,7 +5,7 @@
  "scenes": [
   {
    "id": 1,
-   "head": "DIE FRAGE",
+   "head": "",
    "text": "Warum ist der Himmel blau – und nicht lila?",
    "labels": []
   },
@@ -209,5 +209,12 @@
  "quellen": [
   "https://de.wikipedia.org/wiki/Rayleigh-Streuung"
  ],
- "caption": "Warum ist der Himmel blau – und nicht lila? 🌍\n\n...\n\nUnnötig gut zu wissen.\n\n#wissen #physik #unnötiggutzuwissen"
+ "caption": "Warum ist der Himmel eigentlich NICHT lila? 🤔\n\nViolett wird sogar stärker gestreut als Blau – und trotzdem sehen wir es nicht. Der Grund ist überraschend.\n\nWusstest du das? 🤯 oder 🙄\n\nUnnötig gut zu wissen.\n\n#wissen #fakten #physik #himmel #unnötiggutzuwissen",
+ "hook": {
+  "lines": [
+   "Warum ist der Himmel",
+   "NICHT lila?"
+  ],
+  "highlight": 1
+ }
 }
