@@ -1,0 +1,194 @@
+{
+ "slug": "2026-11-29-mond-am-tag",
+ "titel": "Warum sieht man den Mond manchmal auch tagsüber?",
+ "voice": "JBFqnCBsd6RMkjVDRZzb",
+ "scenes": [
+  {
+   "id": 1,
+   "head": "DIE FRAGE",
+   "text": "Warum hängt der Mond manchmal mitten am Tag am Himmel? Der gehört doch in die Nacht!",
+   "labels": [
+    {
+     "text": "mitten am Tag?!",
+     "x": 540,
+     "y": 600,
+     "size": 62,
+     "color": "yellow",
+     "from": 1.0,
+     "stroke": 6
+    }
+   ]
+  },
+  {
+   "id": 2,
+   "head": "ZWÖLF STUNDEN",
+   "text": "Der Mond ist jeden Tag rund zwölf Stunden über dem Horizont, genau wie die Sonne.",
+   "labels": [
+    {
+     "text": "≈ 12 Stunden oben",
+     "x": 540,
+     "y": 560,
+     "size": 56,
+     "from": 2.4
+    }
+   ]
+  },
+  {
+   "id": 3,
+   "head": "EIGENER TAKT",
+   "text": "Aber er umkreist die Erde einmal im Monat. Darum wandert seine Zeit am Himmel.",
+   "labels": [
+    {
+     "text": "1 Runde ≈ 1 Monat",
+     "x": 540,
+     "y": 470,
+     "size": 54,
+     "color": "yellow",
+     "from": 0.8
+    }
+   ]
+  },
+  {
+   "id": 4,
+   "head": "VOLLMOND",
+   "text": "Bei Vollmond steht er der Sonne gegenüber. Er geht auf, wenn sie untergeht.",
+   "labels": [
+    {
+     "text": "Mond",
+     "x": 150,
+     "y": 1080,
+     "size": 46,
+     "color": "grey",
+     "from": 1.4
+    },
+    {
+     "text": "Erde",
+     "x": 560,
+     "y": 1110,
+     "size": 46,
+     "color": "blue",
+     "from": 0.6
+    },
+    {
+     "text": "Sonne",
+     "x": 960,
+     "y": 1210,
+     "size": 46,
+     "color": "yellow",
+     "from": 0.3
+    },
+    {
+     "text": "gegenüber!",
+     "x": 540,
+     "y": 600,
+     "size": 60,
+     "from": 1.8,
+     "stroke": 6
+    }
+   ]
+  },
+  {
+   "id": 5,
+   "head": "HALBMOND",
+   "text": "Beim Halbmond steht er quer zur Sonne. Dann sieht man ihn oft stundenlang am Tag.",
+   "labels": [
+    {
+     "text": "Halbmond",
+     "x": 440,
+     "y": 600,
+     "size": 48,
+     "color": "grey",
+     "anchor": "rm",
+     "from": 1.6
+    },
+    {
+     "text": "90°",
+     "x": 620,
+     "y": 800,
+     "size": 54,
+     "color": "yellow",
+     "anchor": "lm",
+     "from": 1.9
+    },
+    {
+     "text": "am Tag sichtbar",
+     "x": 540,
+     "y": 1260,
+     "size": 56,
+     "from": 3.2,
+     "stroke": 6
+    }
+   ]
+  },
+  {
+   "id": 6,
+   "head": "HELL GENUG",
+   "text": "Und die Sterne? Der Mond ist so hell, dass er durch das blaue Himmelslicht scheint. Sterne sind millionenfach schwächer.",
+   "labels": [
+    {
+     "text": "Mond: hell genug",
+     "x": 540,
+     "y": 560,
+     "size": 56,
+     "from": 1.5,
+     "stroke": 6
+    },
+    {
+     "text": "Sterne: zu schwach",
+     "x": 540,
+     "y": 1250,
+     "size": 50,
+     "color": "grey",
+     "from": 4.6,
+     "stroke": 6
+    }
+   ]
+  },
+  {
+   "id": 7,
+   "head": "FUN FACT",
+   "text": "Dabei wirft er nur etwa zwölf Prozent des Sonnenlichts zurück, so viel wie alter Asphalt.",
+   "labels": [
+    {
+     "text": "nur 12 % Licht",
+     "x": 1040,
+     "y": 560,
+     "size": 50,
+     "color": "yellow",
+     "anchor": "rm",
+     "from": 1.0
+    },
+    {
+     "text": "≈ alter Asphalt",
+     "x": 760,
+     "y": 1080,
+     "size": 50,
+     "from": 2.8
+    }
+   ]
+  },
+  {
+   "id": 8,
+   "head": "SCHAU HOCH",
+   "text": "An rund fünfundzwanzig Tagen im Monat kann man ihn tagsüber sehen. Achte mal drauf!",
+   "labels": [
+    {
+     "text": "Achte mal drauf!",
+     "x": 540,
+     "y": 560,
+     "size": 76,
+     "color": "yellow",
+     "from": 3.6,
+     "stroke": 7
+    }
+   ]
+  }
+ ],
+ "quellen": [
+  "https://www.livescience.com/why-moon-visible-daytime",
+  "https://www.space.com/7267-moon-daylight.html",
+  "https://wtamu.edu/~cbaird/sq/2015/08/06/why-is-the-moon-so-bright/",
+  "https://www.dlr.de/de/next/schule-und-ausbildung/lernmodule/erde-sonne-und-mond/wie-der-mond-die-erde-umkreist"
+ ],
+ "caption": "Mond am helllichten Tag? Kein Fehler im System! 🌗\n\nDer Mond ist jeden Tag rund zwölf Stunden über dem Horizont – nur nicht immer nachts. Besonders um Halbmond herum siehst du ihn stundenlang am Tageshimmel, an rund 25 Tagen im Monat. Achte mal drauf!\n\nUnnötig gut zu wissen.\n\n#unnötiggutzuwissen #wissen #mond #astronomie #weltraum #fakten"
+}
