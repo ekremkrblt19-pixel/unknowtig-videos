@@ -44,7 +44,8 @@ Verboten: falsche Versprechen, erfundene Fakten, Angstmache, „Ende ist krass�
 3. Erklärung in 3–4 schnellen Schritten, jede Szene ein neues Bild.
 4. **Twist/Wow-Fakt** kurz vor Schluss (das Beste kommt spät, damit sie bleiben).
 5. Letzter Satz führt **zurück zum Anfang** (Loop), damit Wiederholungen entstehen, z. B. „…und genau deshalb ist der Himmel nicht lila.“
-6. Keine Verabschiedung – das Outro „Unnötig gut zu wissen.“ kommt automatisch.
+6. **Call to Action (Pflicht):** Der allerletzte Satz der letzten Szene ist ein kurzer gesprochener CTA, direkt nach dem Loop-Satz, z. B. „Folg mir für mehr unnötiges Wissen!“ oder „Schick das jemandem, der das noch nicht weiß!“ (abwechseln). Max. 8 Wörter.
+7. Keine Verabschiedung – das Outro „Unnötig gut zu wissen.“ mit eingeblendetem Folgen-Button kommt automatisch (Text über `"cta"` in plan.json änderbar, Standard „Folge für mehr unnötiges Wissen“).
 
 **Bild & Text**
 - `head` = 1–3 Wörter GROSS, die das Neue der Szene benennen (nicht „DIE FRAGE“).

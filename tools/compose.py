@@ -108,6 +108,17 @@ def compose(args):
         d.text((W / 2, 820 + 30 * (1 - s1)), "Unnötig", font=F(130), fill=A(WHITE, s1), anchor="mm")
         d.text((W / 2, 960 + 30 * (1 - s2)), "gut zu wissen.", font=F(110), fill=A(YEL, s2), anchor="mm")
         d.rounded_rectangle((W / 2 - 140 * s3, 1060, W / 2 + 140 * s3, 1070), 5, fill=A(BLUE, s3))
+        # Call to Action
+        s4 = ease((lt - 1.1) / 0.4)
+        if s4 > 0:
+            cta = plan.get("cta", "Folge für mehr unnötiges Wissen")
+            pulse = 1 + 0.04 * math.sin(max(0, lt - 1.5) * 7)
+            f = F(48 * pulse); tw = f.getlength(cta)
+            bx = Image.new("RGBA", (int(tw + 80), 110), (0, 0, 0, 0))
+            ImageDraw.Draw(bx).rounded_rectangle((0, 0, bx.width - 1, 109), 55, fill=A(YEL, s4))
+            img.alpha_composite(bx, (int(W / 2 - bx.width / 2), int(1190 + 20 * (1 - s4))))
+            d = ImageDraw.Draw(img)
+            d.text((W / 2, 1245 + 20 * (1 - s4)), cta, font=f, fill=A(DARK, s4), anchor="mm")
         return img.convert("RGB").tobytes()
     s = SCN[sc["id"]]; d = ImageDraw.Draw(img)
     hook = plan.get("hook")
