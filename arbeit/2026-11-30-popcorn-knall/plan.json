@@ -4,27 +4,164 @@
  "voice": "JBFqnCBsd6RMkjVDRZzb",
  "speed": 1.1,
  "pause": 0.12,
- "hook": {"lines": ["Der Popcorn-Knall ist", "NICHT das Platzen"], "highlight": 1},
+ "hook": {
+  "lines": [
+   "Der Popcorn-Knall ist",
+   "NICHT das Platzen"
+  ],
+  "highlight": 1
+ },
  "scenes": [
-  {"id": 1, "head": "", "text": "Der Popcorn-Knall ist gar nicht das Platzen.", "labels": []},
-  {"id": 2, "head": "WASSER", "text": "Schuld ist etwas Unsichtbares im Korn: Wasser.",
-   "labels": [{"text": "ein bisschen Wasser", "x": 540, "y": 1230, "size": 52, "color": "blue", "from": 1.2}]},
-  {"id": 3, "head": "DAMPF", "text": "Wird das Korn heiß, verdampft das Wasser.",
-   "labels": [{"text": "über 100 Grad", "x": 540, "y": 520, "size": 54, "color": "yellow", "from": 0.6}]},
-  {"id": 4, "head": "ZEHN BAR", "text": "Die harte Schale hält dicht. Der Druck steigt auf rund zehn Bar.",
-   "labels": [{"text": "Druck: ca. 10 bar", "x": 540, "y": 1230, "size": 56, "color": "red", "from": 1.8}]},
-  {"id": 5, "head": "180 GRAD", "text": "Bei rund 180 Grad reißt die Schale auf.",
-   "labels": [{"text": "RISS!", "x": 540, "y": 560, "size": 80, "color": "yellow", "from": 1.4, "stroke": 6}]},
-  {"id": 6, "head": "SCHAUM", "text": "Die Stärke schäumt heraus und erstarrt zu weißen Flocken.",
-   "labels": [{"text": "Stärke-Schaum", "x": 540, "y": 1230, "size": 52, "from": 0.8}]},
-  {"id": 7, "head": "DER KNALL", "text": "Der Knall kommt später: Ausströmender Dampf lässt das Korn klingen.",
-   "labels": [{"text": "Dampf entweicht", "x": 540, "y": 520, "size": 52, "color": "white", "from": 1.2},
-              {"text": "wie ein Sektkorken", "x": 540, "y": 1230, "size": 50, "color": "yellow", "from": 2.6}]},
-  {"id": 8, "head": "SALTO", "text": "Springen tut es übrigens mit einem Bein aus Stärke. Wie ein Turner.",
-   "labels": [{"text": "Bein aus Stärke", "x": 540, "y": 1230, "size": 52, "from": 1.0},
-              {"text": "Salto!", "x": 540, "y": 540, "size": 76, "color": "yellow", "from": 2.8, "stroke": 6}]},
-  {"id": 9, "head": "DAMPF-KNALL", "text": "Das Platzen hörst du also gar nicht. Du hörst den Dampf.",
-   "labels": [{"text": "Du hörst den Dampf", "x": 540, "y": 540, "size": 62, "color": "yellow", "from": 1.8, "stroke": 6}]}
+  {
+   "id": 1,
+   "head": "",
+   "text": "Der Popcorn-Knall ist gar nicht das Platzen.",
+   "labels": []
+  },
+  {
+   "id": 2,
+   "head": "WASSER",
+   "text": "Schuld ist etwas Unsichtbares im Korn: Wasser.",
+   "labels": [
+    {
+     "text": "ein bisschen Wasser",
+     "x": 540,
+     "y": 1230,
+     "size": 60,
+     "color": "white",
+     "from": 1.2,
+     "stroke": 5
+    }
+   ]
+  },
+  {
+   "id": 3,
+   "head": "DAMPF",
+   "text": "Wird das Korn heiß, verdampft das Wasser.",
+   "labels": [
+    {
+     "text": "über 100 Grad",
+     "x": 540,
+     "y": 520,
+     "size": 60,
+     "color": "yellow",
+     "from": 0.6,
+     "stroke": 5
+    }
+   ]
+  },
+  {
+   "id": 4,
+   "head": "ZEHN BAR",
+   "text": "Die harte Schale hält dicht. Der Druck steigt auf rund zehn Bar.",
+   "labels": [
+    {
+     "text": "Druck: ca. 10 bar",
+     "x": 540,
+     "y": 1230,
+     "size": 60,
+     "color": "yellow",
+     "from": 1.8,
+     "stroke": 5
+    }
+   ]
+  },
+  {
+   "id": 5,
+   "head": "180 GRAD",
+   "text": "Bei rund 180 Grad reißt die Schale auf.",
+   "labels": [
+    {
+     "text": "RISS!",
+     "x": 540,
+     "y": 560,
+     "size": 80,
+     "color": "yellow",
+     "from": 1.4,
+     "stroke": 6
+    }
+   ]
+  },
+  {
+   "id": 6,
+   "head": "SCHAUM",
+   "text": "Die Stärke schäumt heraus und erstarrt zu weißen Flocken.",
+   "labels": [
+    {
+     "text": "Stärke-Schaum",
+     "x": 540,
+     "y": 1230,
+     "size": 60,
+     "from": 0.8,
+     "stroke": 5
+    }
+   ]
+  },
+  {
+   "id": 7,
+   "head": "DER KNALL",
+   "text": "Der Knall kommt später: Ausströmender Dampf lässt das Korn klingen.",
+   "labels": [
+    {
+     "text": "Dampf entweicht",
+     "x": 540,
+     "y": 520,
+     "size": 60,
+     "color": "white",
+     "from": 1.2,
+     "stroke": 5
+    },
+    {
+     "text": "wie ein Sektkorken",
+     "x": 540,
+     "y": 1230,
+     "size": 60,
+     "color": "yellow",
+     "from": 2.6,
+     "stroke": 5
+    }
+   ]
+  },
+  {
+   "id": 8,
+   "head": "SALTO",
+   "text": "Springen tut es übrigens mit einem Bein aus Stärke. Wie ein Turner.",
+   "labels": [
+    {
+     "text": "Bein aus Stärke",
+     "x": 540,
+     "y": 1230,
+     "size": 60,
+     "from": 1.0,
+     "stroke": 5
+    },
+    {
+     "text": "Salto!",
+     "x": 540,
+     "y": 540,
+     "size": 76,
+     "color": "yellow",
+     "from": 2.8,
+     "stroke": 6
+    }
+   ]
+  },
+  {
+   "id": 9,
+   "head": "DAMPF-KNALL",
+   "text": "Das Platzen hörst du also gar nicht. Du hörst den Dampf.",
+   "labels": [
+    {
+     "text": "Du hörst den Dampf",
+     "x": 540,
+     "y": 540,
+     "size": 62,
+     "color": "yellow",
+     "from": 1.8,
+     "stroke": 6
+    }
+   ]
+  }
  ],
  "quellen": [
   "https://pmc.ncbi.nlm.nih.gov/articles/PMC4345489",
