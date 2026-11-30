@@ -72,25 +72,50 @@ def draw_subs(frame, words, t):
         d.text((x, cy), words[i]["w"], font=f, fill=col, anchor="lm", stroke_width=4, stroke_fill=DARK)
         x += wd + sp
 
+def _segments(line):
+    """'3 Jahre [Physik] in [30 Sekunden]' -> [(text, gelb?), ...]"""
+    out, cur, hi = [], "", False
+    for ch in line:
+        if ch == "[":
+            if cur: out.append((cur, hi)); cur = ""
+            hi = True
+        elif ch == "]":
+            if cur: out.append((cur, hi)); cur = ""
+            hi = False
+        else:
+            cur += ch
+    if cur: out.append((cur, hi))
+    return out
+
 def draw_hook(img, d, hook, lt, dur):
-    """Hook ab dem ersten Bild: große Frage/Behauptung, sofort sichtbar (kein Einblenden), kurzer Zoom-Punch."""
-    lines = hook["lines"]; hi = hook.get("highlight", len(lines) - 1)
+    """Hook ab dem ersten Bild: große leuchtende Schrift, Schlüsselwörter in [Klammern] gelb, kurzer Zoom-Punch."""
+    lines = hook["lines"]
     punch = 1.0 + 0.12 * (1 - ease(lt / 0.25))
     out = 1 - ease((lt - (dur - 0.35)) / 0.3)
-    size0 = hook.get("size", 104)
-    y = hook.get("y", 760)
-    for k, ln in enumerate(lines):
-        size = size0 * punch
-        while F(size).getlength(ln) > 980 and size > 50: size -= 4
-        col = YEL if k == hi else WHITE
-        if hook.get("box", True) and k == hi:
-            tw = F(size).getlength(ln)
-            box = Image.new("RGBA", (int(tw + 50), int(size * 1.25)), (0, 0, 0, 0))
-            ImageDraw.Draw(box).rounded_rectangle((0, 0, box.width - 1, box.height - 1), 22, fill=(5, 10, 25, int(190 * out)))
-            img.alpha_composite(box, (int(W / 2 - box.width / 2), int(y - box.height / 2)))
-            d = ImageDraw.Draw(img)
-        label(d, W / 2, y, ln, size, col, out, stroke=7)
-        y += size * 1.18
+    size0 = hook.get("size", 100)
+    y = hook.get("y", 740)
+    layer = Image.new("RGBA", (W, H), (0, 0, 0, 0)); ld = ImageDraw.Draw(layer)
+    sharp = []
+    size = size0 * punch
+    for ln in lines:
+        plain = "".join(t for t, _ in _segments(ln))
+        while F(size).getlength(plain) > 960 and size > 50: size -= 4
+    for ln in lines:
+        segs = _segments(ln); plain = "".join(t for t, _ in segs)
+        f = F(size); x = W / 2 - f.getlength(plain) / 2
+        for t, hi in segs:
+            col = YEL if hi else WHITE
+            ld.text((x, y), t, font=f, fill=A(col, out), anchor="lm")
+            sharp.append((x, y, t, f, col))
+            x += f.getlength(t)
+        y += size * 1.2
+    # Leuchten: weichgezeichnete Kopie unter die scharfe Schrift
+    glow = layer.filter(ImageFilter.GaussianBlur(18))
+    img.alpha_composite(Image.new("RGBA", (W, H), (0, 0, 0, int(70 * out))))
+    img.alpha_composite(glow); img.alpha_composite(glow)
+    d = ImageDraw.Draw(img)
+    for x, yy, t, f, col in sharp:
+        d.text((x, yy), t, font=f, fill=A(col, out), anchor="lm", stroke_width=3, stroke_fill=A(DARK, out * 0.6))
     return d
 
 def compose(args):

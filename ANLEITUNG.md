@@ -30,7 +30,9 @@ Datei `arbeit/<slug>/plan.json` nach dem Muster `beispiele/himmel/plan.json`, `v
 - **25–35 Sekunden** gesprochen, also **60–85 Wörter** in **7–9 kurzen Szenen** (je 2–4 s). Lieber ein Detail weglassen als langweilen.
 - Kurze Sätze, max. 12 Wörter. Keine Einleitungen („Heute erkläre ich…“), keine Füllwörter.
 
-**Szene 1 = Hook (0–2 s)** – mit `"hook": {"lines": ["Zeile 1", "ZEILE 2"], "highlight": 1}` (max. 2 Zeilen, je ≤ 22 Zeichen). Der Hook steht ab dem ersten Bild groß im Bild, der Sprechtext von Szene 1 ist derselbe Satz (oder fast derselbe).
+**Hook-Typ:** aus `hooks.md` den mit „→ NÄCHSTER“ markierten Typ nehmen und das ganze Video darauf ausrichten (Listen-Hook = Video mit 3 nummerierten Punkten, Ranking-Hook = Bewertungen mit Zahl, usw.). Nach dem Posten die Markierung in `hooks.md` weiterschieben und den Typ in `log.md` notieren.
+
+**Szene 1 = Hook (0–2 s)** – mit `"hook": {"lines": ["Zeile 1", "Zeile 2", "Zeile 3"]}` (max. 3 Zeilen, je ≤ 24 Zeichen, Schlüsselwörter in [eckigen Klammern] → gelb leuchtend). Der Hook steht ab dem ersten Bild groß im Bild, der Sprechtext von Szene 1 ist derselbe Satz (oder fast derselbe).
 Bewährte Muster (eines wählen, immer **ehrlich** – das Video muss das Versprechen einlösen):
 - Widerspruch zum Alltagswissen: „Der Mond gehört gar nicht in die Nacht.“
 - Direkte Du-Frage mit Lücke: „Warum ist der Himmel NICHT lila?“
