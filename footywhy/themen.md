@@ -39,6 +39,6 @@ Oberstes offenes Thema (`- [ ]`) zuerst. Erledigte Themen abhaken: `- [x] Thema 
 - [ ] Why do penalty shootouts exist? (before: coin toss / replays)
 - [ ] Why is the Champions League ball covered in stars?
 - [ ] Why do players wear numbers on their shirts? (1928/1933)
-- [ ] Why was a match once decided by a coin toss? (Euro 1968 semi-final)
+- [x] Why was a match once decided by a coin toss? (Euro 1968 semi-final) – 2026-12-01
 - [ ] Why does the referee add stoppage time?
 - [ ] Why do players' boots have studs of different shapes?
