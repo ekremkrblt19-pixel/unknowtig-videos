@@ -3,9 +3,9 @@
 Jedes Video nutzt den Hook-Typ, der unten mit **→ NÄCHSTER** markiert ist. Nach dem Video die Markierung eine Zeile weiter schieben (nach 7 wieder auf 1).
 Im Hook-Text Schlüsselwörter in [eckige Klammern] setzen – die werden gelb und leuchten.
 
-1. **Expertise-Hook** → NÄCHSTER
+1. **Expertise-Hook**
    Muster: „[Jahrhunderte] Forschung in [30 Sekunden]“, „Was Physiker seit [100 Jahren] wissen – in 30 Sekunden“
-2. **Warn-Hook**
+2. **Warn-Hook** → NÄCHSTER
    Muster: „Schau [nie wieder] in den Himmel, ohne [das] zu wissen“, „Iss [nie wieder] Popcorn, bevor du das weißt“
 3. **Challenge-Hook**
    Muster: „Ich erkläre dir [X] in [30 Sekunden]“, „Wetten, du kannst [das] nicht erklären?“

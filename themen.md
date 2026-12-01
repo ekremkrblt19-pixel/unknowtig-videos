@@ -5,7 +5,7 @@ Wird von oben nach unten abgearbeitet. Eigene Themen einfach als neue Zeile `- [
 - [x] Warum ist der Himmel blau – und nicht lila? (2026-11-29, manuell gepostet)
 - [x] Warum sieht man den Mond manchmal auch tagsüber? (2026-11-29, eingeplant für 29.11. 18:00)
 - [x] Warum knallt Popcorn? (2026-11-30)
-- [ ] Warum ist ein Regenbogen rund?
+- [x] Warum ist ein Regenbogen rund? (2026-12-01, eingeplant für 01.12. 18:00)
 - [ ] Warum hört man den Donner erst nach dem Blitz?
 - [ ] Haben Goldfische wirklich nur 3 Sekunden Gedächtnis?
 - [ ] Warum funkeln Sterne, Planeten aber nicht?
