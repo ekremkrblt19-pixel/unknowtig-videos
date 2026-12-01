@@ -1,2 +1,2 @@
 # footywhy – Log
-Eine Zeile pro Video: Datum | Nr | Titel | Länge | Quellen | Status
+Eine Zeile pro Video: Datum | Titel | Länge | Quellen | Status

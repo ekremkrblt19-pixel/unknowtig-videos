@@ -1,10 +1,10 @@
-# footywhy – täglicher Durchlauf: 5 Fußball-Fakten-Videos
+# footywhy – täglicher Durchlauf: 1 Fußball-Fakten-Video
 
-Kanal: TikTok **@footywhy** (englisch). Jeden Tag **5 Videos**, Stil wie das Beispiel `beispiele/telstar` („Why is the classic football black and white?“).
-Die Videos werden **nicht gepostet**, sondern dem Nutzer im Chat geschickt (SendUserFile). Er postet selbst.
+Kanal: TikTok **@footywhy** (englisch). Jeden Tag **1 Video**, Stil wie das Beispiel `beispiele/telstar` („Why is the classic football black and white?“).
+Das Video wird **nicht gepostet**, sondern dem Nutzer im Chat geschickt (SendUserFile). Er postet selbst.
 
 Dieser Durchlauf läuft unbeaufsichtigt: keine Rückfragen, selbst entscheiden, alles in `log.md` festhalten.
-Nie ein ungeprüftes oder fehlerhaftes Video schicken. Klappt eins nicht, die anderen trotzdem liefern und den Fehler melden.
+Nie ein ungeprüftes oder fehlerhaftes Video schicken. Klappt es nicht, den Fehler beheben oder ein anderes Thema nehmen; nur wenn gar nichts geht, den Fehler melden.
 
 ## 0. Vorbereitung
 1. Repo `ekremkrblt19-pixel/unknowtig-videos` mit Push-Rechten anhängen (add_repo, access "push") und klonen. Alles Folgende passiert im Ordner `footywhy/`.
@@ -12,9 +12,9 @@ Nie ein ungeprüftes oder fehlerhaftes Video schicken. Klappt eins nicht, die an
 3. Den ElevenLabs-Schlüssel aus dem Auftrag nur als Umgebungsvariable `XI_KEY` setzen. **Nie** in Dateien, Commits, Logs oder Nachrichten schreiben.
 
 ## 1. Themen wählen
-- Aus `themen.md` die **ersten 5 offenen** Themen (`- [ ]`) nehmen.
+- Aus `themen.md` das **erste offene** Thema (`- [ ]`) nehmen.
 - Sind weniger als 10 offen: 15 neue, ehrliche „Why …?“-Themen ergänzen (Regeln, Geschichte, Physik, Clubnamen, Trikots, Stadien, Turniere).
-- Ordner je Video: `arbeit/JJJJ-MM-TT-N-kurzer-slug/` (N = 1–5).
+- Ordner: `arbeit/JJJJ-MM-TT-kurzer-slug/`.
 
 ## 2. Recherche (Pflicht)
 - Pro Thema mindestens **2 Web-Suchen**, seriöse Quellen (Wikipedia, FIFA/IFAB, UEFA, Clubseiten, große Medien). Jede Zahl, jedes Jahr, jeder Name im Skript muss belegt sein.
@@ -51,15 +51,15 @@ ffprobe -v error -show_entries stream=codec_type,width,height,duration -of compa
 - Muss sein: 1080×1920, Audio vorhanden, 25–60 Sekunden.
 
 ## 6. Liefern
-- Alle fertigen Videos mit **SendUserFile** schicken (eine Datei pro Video, Dateiname `footywhy_JJJJ-MM-TT_N.mp4`, vorher umbenennen/kopieren).
-- Danach eine **SendUserMessage** mit je Video: Titel, Caption (1 Satz + Emoji) und 4–5 Hashtags (#football #soccer #didyouknow #footballfacts + 1 themenspezifischer).
+- Das fertige Video mit **SendUserFile** schicken (Dateiname `footywhy_JJJJ-MM-TT.mp4`, vorher umbenennen/kopieren).
+- Danach eine **SendUserMessage** mit Titel, Caption (1 Satz + Emoji) und 4–5 Hashtags (#football #soccer #didyouknow #footballfacts + 1 themenspezifischer).
 - Caption auch als `caption.txt` in den Video-Ordner.
 
 ## 7. Aufräumen und committen
 - `themen.md`: erledigte Themen abhaken (`- [x] … – Datum`).
-- `log.md`: pro Video eine Zeile `Datum | N | Titel | Länge | Quellen-URLs | ok/Fehler`.
+- `log.md`: eine Zeile `Datum | Titel | Länge | Quellen-URLs | ok/Fehler`.
 - Nur Text committen (scenes.json, scenes.py, caption.txt, themen.md, log.md). **Keine** mp3/wav/mp4 (siehe .gitignore).
-- `git add -A && git commit -m "footywhy: 5 Videos JJJJ-MM-TT" && git -c push.negotiate=true push`
+- `git add -A && git commit -m "footywhy: Video JJJJ-MM-TT" && git -c push.negotiate=true push`
 
 ## 8. Abschluss
-Kurze Push-Benachrichtigung: „5 neue footywhy-Videos fertig: <Titel 1>, …“ oder was schiefging.
+Kurze Push-Benachrichtigung: „Neues footywhy-Video fertig: <Titel>“ oder was schiefging.
