@@ -1,3 +1,4 @@
 # footywhy – Log
 Eine Zeile pro Video: Datum | Titel | Länge | Quellen | Status
 2026-12-01 | Why is football called "soccer" in America? | 47.9 s | https://www.history.com/articles/why-do-some-people-call-it-soccer , https://www.britannica.com/story/why-do-some-people-call-football-soccer , https://record.umich.edu/articles/despite-its-british-origins-americans-get-bad-rap-using-word-soccer | ok
+2026-12-01 | Why do referees show yellow and red cards? | 49.8 s | https://inside.fifa.com/en/tournaments/mens/worldcup/1966england/news/1966-world-cup-gripping-tales-and-inspirational-traffic-lights-2812820 , https://www.history.com/articles/yellow-red-cards-1966-world-cup , https://www.smithsonianmag.com/arts-culture/who-invented-yellow-card-180951915/ , https://en.wikipedia.org/wiki/Penalty_card | ok (2. Video auf Wunsch)

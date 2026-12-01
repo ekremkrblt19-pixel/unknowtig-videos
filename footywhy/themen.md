@@ -3,7 +3,7 @@ Oberstes offenes Thema (`- [ ]`) zuerst. Erledigte Themen abhaken: `- [x] Thema 
 
 - [x] Why is the classic football black and white? (Telstar 1970) – 2026-11-30
 - [x] Why is it called "soccer"? (Association football → "assoc") – 2026-12-01
-- [ ] Why do referees use yellow and red cards? (traffic-light idea, World Cup 1970)
+- [x] Why do referees use yellow and red cards? (traffic-light idea, World Cup 1970) – 2026-12-01
 - [ ] Why does a free kick curve? (Magnus effect)
 - [ ] Why is a football match 90 minutes long?
 - [ ] Why is the pitch mowed in stripes?
