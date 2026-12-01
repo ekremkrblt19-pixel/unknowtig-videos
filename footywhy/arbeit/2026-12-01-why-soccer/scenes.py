@@ -51,11 +51,12 @@ def stamp_x(d, cx, cy, r, k):
 
 def s1(im, t, D, ctx):
     k = back(seg(t, 0.0, 0.6))
-    paste_ball(im, W / 2, 860 + math.sin(t * 2.2) * 14, 280 * k, rotm(0.4 + t * 1.3, t * 1.8, 0.3))
+    paste_ball(im, W / 2, 890 + math.sin(t * 2.2) * 14, 260 * k, rotm(0.4 + t * 1.3, t * 1.8, 0.3))
     d = BD(im)
     a = ease(seg(t, 0.1, 0.5))
-    text(d, (W / 2, 330 - (1 - a) * 50), "WHY IS IT", 100, alpha=255 * a)
-    text(d, (W / 2, 450 - (1 - a) * 50), "\"SOCCER\"?", 120, YELLOW, alpha=255 * a)
+    text(d, (W / 2, 300 - (1 - a) * 50), "WHY IS FOOTBALL", 84, alpha=255 * a)
+    text(d, (W / 2, 400 - (1 - a) * 50), "CALLED \"SOCCER\"", 96, YELLOW, alpha=255 * a)
+    text(d, (W / 2, 500 - (1 - a) * 50), "IN AMERICA?", 84, BLUE, alpha=255 * a)
     for i, (qx, qy, ph) in enumerate([(170, 760, 0), (900, 700, 1.4), (880, 1110, 2.6), (200, 1100, 3.9)]):
         qa = ease(seg(t, 0.5 + i * 0.15, 0.9 + i * 0.15))
         text(d, (qx, qy + math.sin(t * 3 + ph) * 18), "?", 120, YELLOW if i % 2 else WHITE, alpha=255 * qa)
