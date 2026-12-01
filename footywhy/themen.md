@@ -42,3 +42,4 @@ Oberstes offenes Thema (`- [ ]`) zuerst. Erledigte Themen abhaken: `- [x] Thema 
 - [x] Why was a match once decided by a coin toss? (Euro 1968 semi-final) – 2026-12-01
 - [ ] Why does the referee add stoppage time?
 - [ ] Why do players' boots have studs of different shapes?
+- [x] Why did the whole world listen to an octopus? (Paul, World Cup 2010) – 2026-12-01
