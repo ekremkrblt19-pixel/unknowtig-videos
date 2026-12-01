@@ -1,0 +1,55 @@
+{
+ "slug": "2026-12-01-regenbogen-rund",
+ "titel": "Warum ist ein Regenbogen rund?",
+ "voice": "JBFqnCBsd6RMkjVDRZzb",
+ "speed": 1.1,
+ "pause": 0.12,
+ "hook": {
+  "lines": [
+   "[400 Jahre] Physik",
+   "in [30 Sekunden]:",
+   "Warum ist er [rund]?"
+  ]
+ },
+ "scenes": [
+  {"id": 1, "head": "",
+   "text": "Vierhundert Jahre Physik in dreißig Sekunden: Warum ist ein Regenbogen rund?",
+   "labels": []},
+  {"id": 2, "head": "KEIN BOGEN",
+   "text": "Spoiler: Eigentlich ist er gar kein Bogen.",
+   "labels": [{"text": "sondern …?", "x": 540, "y": 1230, "size": 62, "color": "yellow", "from": 1.2, "stroke": 6}]},
+  {"id": 3, "head": "REGENTROPFEN",
+   "text": "Sonnenlicht fällt in einen Regentropfen.",
+   "labels": [{"text": "Sonnenlicht", "x": 540, "y": 520, "size": 58, "color": "yellow", "from": 0.3, "stroke": 5}]},
+  {"id": 4, "head": "IN FARBEN",
+   "text": "Es wird gebrochen, innen gespiegelt und in Farben zerlegt.",
+   "labels": [{"text": "brechen", "x": 540, "y": 520, "size": 54, "from": 0.4, "stroke": 5},
+              {"text": "spiegeln", "x": 540, "y": 1180, "size": 54, "from": 1.4, "stroke": 5},
+              {"text": "zerlegen", "x": 540, "y": 1280, "size": 54, "color": "yellow", "from": 2.4, "stroke": 5}]},
+  {"id": 5, "head": "42 GRAD",
+   "text": "Raus kommt es immer im selben Winkel: rund zweiundvierzig Grad.",
+   "labels": [{"text": "immer ca. 42°", "x": 540, "y": 1230, "size": 66, "color": "yellow", "from": 1.8, "stroke": 6}]},
+  {"id": 6, "head": "DEIN SCHATTEN",
+   "text": "Gemessen vom Schatten deines Kopfes aus.",
+   "labels": [{"text": "Schatten vom Kopf", "x": 540, "y": 1230, "size": 60, "color": "white", "from": 0.6, "stroke": 6}]},
+  {"id": 7, "head": "EIN KREIS",
+   "text": "Alle Tropfen in diesem Winkel liegen auf einem Kreis.",
+   "labels": [{"text": "überall 42°", "x": 540, "y": 520, "size": 62, "color": "yellow", "from": 1.0, "stroke": 6}]},
+  {"id": 8, "head": "VOLLER KREIS",
+   "text": "Den Rest verdeckt der Boden. Im Flugzeug siehst du manchmal den ganzen Kreis.",
+   "labels": [{"text": "Boden verdeckt", "x": 540, "y": 1230, "size": 58, "color": "white", "from": 0.4, "to": 2.2, "stroke": 6},
+              {"text": "ganzer Kreis!", "x": 540, "y": 1230, "size": 70, "color": "yellow", "from": 2.6, "stroke": 6}]},
+  {"id": 9, "head": "RUND",
+   "text": "Darum ist ein Regenbogen rund. Folg mir für mehr unnötiges Wissen!",
+   "labels": []}
+ ],
+ "quellen": [
+  "https://www.metoffice.gov.uk/learning/rainbows/full-circle-rainbow",
+  "https://www.wetterdienst.de/Deutschlandwetter/Thema_des_Tages/1031/ueber-die-entstehung-des-regenbogens",
+  "https://www.sciencefocus.com/science/why-are-rainbows-circular-when-viewed-from-an-aeroplane",
+  "https://www.astronomy.com/science/how-to-read-rainbows/",
+  "https://www.asu.edu/courses/phs208/patternsbb/PiN/mod/light/opticsnature/bow.html",
+  "https://www.lernhelfer.de/schuelerlexikon/physik/artikel/regenbogen"
+ ],
+ "caption": "Warum ist ein Regenbogen eigentlich rund? 🌈\n\nPhysiker kennen die Antwort seit fast 400 Jahren – und sie hat mit deinem eigenen Schatten zu tun.\n\nWusstest du das? 🤯 oder 🙄\n\nUnnötig gut zu wissen.\n\n#wissen #fakten #regenbogen #physik #wetter #unnötiggutzuwissen"
+}
