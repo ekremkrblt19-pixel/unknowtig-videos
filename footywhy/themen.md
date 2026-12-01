@@ -1,0 +1,44 @@
+# footywhy – Themen-Warteschlange
+Oberstes offenes Thema (`- [ ]`) zuerst. Erledigte Themen abhaken: `- [x] Thema – JJJJ-MM-TT`.
+
+- [x] Why is the classic football black and white? (Telstar 1970) – 2026-11-30
+- [ ] Why is it called "soccer"? (Association football → "assoc")
+- [ ] Why do referees use yellow and red cards? (traffic-light idea, World Cup 1970)
+- [ ] Why does a free kick curve? (Magnus effect)
+- [ ] Why is a football match 90 minutes long?
+- [ ] Why is the pitch mowed in stripes?
+- [ ] Why is Arsenal called "the Gunners"?
+- [ ] Why does Juventus play in black and white? (Notts County shirts)
+- [ ] Why does Real Madrid wear all white?
+- [ ] Why is it called a "hat-trick"? (cricket origin)
+- [ ] Why does the goalkeeper wear a different colour?
+- [ ] Why is the penalty spot exactly 11 metres away? (12 yards)
+- [ ] Why is the goal 7.32 metres wide? (8 yards)
+- [ ] Why was the World Cup once found by a dog? (Pickles, 1966)
+- [ ] Why is the original World Cup trophy gone? (Jules Rimet trophy)
+- [ ] Why do players swap shirts after a match?
+- [ ] Why do players walk out with children?
+- [ ] Why does the captain wear an armband?
+- [ ] Why do footballers spit so much?
+- [ ] Why do teams switch sides at half-time?
+- [ ] Why does Athletic Bilbao only sign Basque players?
+- [ ] Why do Italians call football "calcio"?
+- [ ] Why was the away goals rule scrapped?
+- [ ] Why does the goalkeeper usually wear number 1?
+- [ ] Why does offside exist at all?
+- [ ] Why do some stadiums heat the grass from below?
+- [ ] Why do goalkeepers wear gloves (and since when)?
+- [ ] Why does a football have 32 panels — and modern balls don't?
+- [ ] Why is extra time 30 minutes?
+- [ ] Why do Liverpool fans sing "You'll Never Walk Alone"? (story only, no lyrics)
+- [ ] Why is El Clásico called "El Clásico"?
+- [ ] Why do English teams play on Boxing Day?
+- [ ] Why are shin pads mandatory?
+- [ ] Why do Brazilian players use nicknames?
+- [ ] Why is it called a "derby"?
+- [ ] Why do penalty shootouts exist? (before: coin toss / replays)
+- [ ] Why is the Champions League ball covered in stars?
+- [ ] Why do players wear numbers on their shirts? (1928/1933)
+- [ ] Why was a match once decided by a coin toss? (Euro 1968 semi-final)
+- [ ] Why does the referee add stoppage time?
+- [ ] Why do players' boots have studs of different shapes?
