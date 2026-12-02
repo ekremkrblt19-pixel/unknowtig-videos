@@ -22,7 +22,7 @@ def tts(vd):
     for i, s in enumerate(sc):
         r = requests.post(f"https://api.elevenlabs.io/v1/text-to-speech/{VOICE}/with-timestamps", headers={"xi-api-key": key},
             json={"text": s["text"], "model_id": "eleven_multilingual_v2",
-                  "voice_settings": {"stability": 0.45, "similarity_boost": 0.8, "style": 0.35, "use_speaker_boost": True},
+                  "voice_settings": {"stability": float(os.environ.get("XI_STABILITY", 0.45)), "similarity_boost": 0.8, "style": float(os.environ.get("XI_STYLE", 0.35)), "use_speaker_boost": True},
                   "previous_text": sc[i - 1]["text"] if i else None, "next_text": sc[i + 1]["text"] if i + 1 < len(sc) else None}, timeout=120)
         r.raise_for_status(); j = r.json()
         ap = os.path.join(vd, "audio", f"{i:02d}.mp3")
