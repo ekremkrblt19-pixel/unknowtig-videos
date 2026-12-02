@@ -14,7 +14,7 @@ Oberstes offenes Thema (`- [ ]`) zuerst. Erledigte Themen abhaken: `- [x] Thema 
 - [ ] Why does the goalkeeper wear a different colour?
 - [ ] Why is the penalty spot exactly 11 metres away? (12 yards)
 - [ ] Why is the goal 7.32 metres wide? (8 yards)
-- [ ] Why was the World Cup once found by a dog? (Pickles, 1966)
+- [x] Why was the World Cup once found by a dog? (Pickles, 1966) – 2026-12-02
 - [ ] Why is the original World Cup trophy gone? (Jules Rimet trophy)
 - [ ] Why do players swap shirts after a match?
 - [ ] Why do players walk out with children?
