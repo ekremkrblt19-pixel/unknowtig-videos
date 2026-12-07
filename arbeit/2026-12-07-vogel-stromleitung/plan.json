@@ -1,0 +1,51 @@
+{
+ "slug": "2026-12-07-vogel-stromleitung",
+ "titel": "Warum kann ein Vogel auf der Stromleitung sitzen?",
+ "voice": "JBFqnCBsd6RMkjVDRZzb",
+ "speed": 1.1,
+ "pause": 0.12,
+ "hook": {
+  "lines": [
+   "Schau [nie wieder]",
+   "Vögel auf [Leitungen]",
+   "an, ohne [das] zu wissen"
+  ]
+ },
+ "scenes": [
+  {"id": 1, "head": "",
+   "text": "Schau nie wieder Vögel auf Stromleitungen an, ohne das zu wissen.",
+   "labels": []},
+  {"id": 2, "head": "TAUSENDE VOLT",
+   "text": "Da fließen Zehntausende Volt. Und der Vogel chillt.",
+   "labels": [{"text": "10 000 Volt und mehr", "x": 540, "y": 1230, "size": 60, "color": "yellow", "from": 0.3, "stroke": 6}]},
+  {"id": 3, "head": "BLANKER DRAHT",
+   "text": "Die Leitung ist blank. Keine Gummihülle.",
+   "labels": [{"text": "keine Isolierung", "x": 540, "y": 1230, "size": 60, "color": "white", "from": 0.6, "stroke": 6}]},
+  {"id": 4, "head": "UNTERSCHIED",
+   "text": "Strom fließt nur bei einem Spannungsunterschied.",
+   "labels": [{"text": "hoch nach niedrig", "x": 540, "y": 1230, "size": 60, "color": "yellow", "from": 0.6, "stroke": 6}]},
+  {"id": 5, "head": "GLEICHE SPANNUNG",
+   "text": "Beide Füße sitzen auf demselben Draht. Kein Unterschied.",
+   "labels": [{"text": "links gleich rechts", "x": 540, "y": 1230, "size": 60, "color": "yellow", "from": 1.4, "stroke": 6}]},
+  {"id": 6, "head": "VORBEI",
+   "text": "Also fließt der Strom einfach am Vogel vorbei.",
+   "labels": [{"text": "Strom bleibt im Draht", "x": 540, "y": 1230, "size": 58, "color": "white", "from": 0.6, "stroke": 6}]},
+  {"id": 7, "head": "DRAHT UND MAST",
+   "text": "Gefährlich wird es bei Draht und Mast gleichzeitig.",
+   "labels": [{"text": "Draht plus Erde", "x": 540, "y": 1230, "size": 62, "color": "yellow", "from": 1.2, "stroke": 6}]},
+  {"id": 8, "head": "KILLERMASTEN",
+   "text": "So sterben sogar Störche. Naturschützer sagen dazu Killermasten.",
+   "labels": [{"text": "große Flügel", "x": 540, "y": 520, "size": 58, "color": "white", "from": 0.3, "stroke": 6}]},
+  {"id": 9, "head": "ENTSPANNT",
+   "text": "Darum chillt der Vogel auf dem Draht. Schick das jemandem, der es nicht weiß!",
+   "labels": []}
+ ],
+ "quellen": [
+  "https://engineering.mit.edu/ask-an-engineer/how-do-birds-sit-on-high-voltage-power-lines-without-getting-electrocuted",
+  "https://van.physics.illinois.edu/ask/listing/1341",
+  "https://sciencedemonstrations.fas.harvard.edu/presentations/bird-high-voltage-transmission-line",
+  "https://www.nabu.de/tiere-und-pflanzen/voegel/gefaehrdungen/stromtod/index.html",
+  "https://www.bafu.admin.ch/de/stromschlagsichere-masten-fuer-voegel"
+ ],
+ "caption": "Warum wird ein Vogel auf der Stromleitung nicht gegrillt? ⚡🐦\n\nDie Leitung ist nicht isoliert, und trotzdem passiert nichts – bis er einen Fehler macht.\n\nWusstest du das? 🤯 oder 🙄\n\nWichtig: Das gilt nur für Vögel. Stromleitungen niemals anfassen – Arbeiten am Stromnetz gehören in die Hände eines Elektrikers.\n\nUnnötig gut zu wissen.\n\n#wissen #fakten #strom #elektrik #vögel #unnötiggutzuwissen"
+}
