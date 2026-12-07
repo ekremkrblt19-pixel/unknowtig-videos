@@ -19,7 +19,8 @@ Nie ein kaputtes oder ungeprüftes Video posten. Im Zweifel nicht posten und das
 
 ## 2. Recherche (Pflicht)
 - Mindestens 3 Web-Suchen, seriöse Quellen (Wikipedia, Universitäten, Fachmagazine). Jede Zahl und Behauptung im Skript muss belegt sein.
-- Keine Gesundheits-/Medizinratschläge, keine Politik, keine realen Personen. Bei umstrittenen Antworten das so sagen („Forscher streiten noch“).
+- Keine Gesundheits-/Medizinratschläge, keine Politik, keine realen Personen.
+- **⚡ Strom-/Technik-Themen** (Kanal soll langfristig Richtung Elektriker gehen): Jedes 3. Video. Die Reihenfolge in `themen.md` ist schon so gemischt – nicht überspringen. Nur **erklären, nie zum Nachmachen anleiten**: keine Anleitungen für Arbeiten an Steckdosen, Sicherungskästen, Leitungen oder Geräten am Netz. Wo es passt, ein Satz wie „Arbeiten am Stromnetz gehören in die Hände eines Elektrikers.“ Zahlen (Volt, Ampere, Ströme durch den Körper) nur aus seriösen Quellen (VDE, DGUV, Fachliteratur). Bei umstrittenen Antworten das so sagen („Forscher streiten noch“).
 - Quellen-URLs in `plan.json` → `quellen` eintragen.
 
 ## 3. Skript + Plan (auf Zuschauzeit optimiert)
