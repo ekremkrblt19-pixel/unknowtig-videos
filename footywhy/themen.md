@@ -6,7 +6,7 @@ Oberstes offenes Thema (`- [ ]`) zuerst. Erledigte Themen abhaken: `- [x] Thema 
 - [x] Why do referees use yellow and red cards? (traffic-light idea, World Cup 1970) – 2026-12-01
 - [x] Why does a free kick curve? (Magnus effect) – 2026-12-30
 - [x] Why is a football match 90 minutes long? – 2026-12-31
-- [ ] Why is the pitch mowed in stripes?
+- [x] Why is the pitch mowed in stripes? – 2027-01-01
 - [ ] Why is Arsenal called "the Gunners"?
 - [ ] Why does Juventus play in black and white? (Notts County shirts)
 - [ ] Why does Real Madrid wear all white?
