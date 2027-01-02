@@ -7,7 +7,7 @@ Oberstes offenes Thema (`- [ ]`) zuerst. Erledigte Themen abhaken: `- [x] Thema 
 - [x] Why does a free kick curve? (Magnus effect) – 2026-12-30
 - [x] Why is a football match 90 minutes long? – 2026-12-31
 - [x] Why is the pitch mowed in stripes? – 2027-01-01
-- [ ] Why is Arsenal called "the Gunners"?
+- [x] Why is Arsenal called "the Gunners"? – 2027-01-02
 - [ ] Why does Juventus play in black and white? (Notts County shirts)
 - [ ] Why does Real Madrid wear all white?
 - [ ] Why is it called a "hat-trick"? (cricket origin)
